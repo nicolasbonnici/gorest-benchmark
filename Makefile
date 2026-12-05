@@ -39,7 +39,7 @@ install: ## Install dependencies, dev tools, and git hooks
 	@echo "  • See 'make help' for all available commands"
 test: ## Run tests
 	@echo "Running tests..."
-	@go test -v ./...
+	@go test -v -race ./...
 
 lint: ## Run golangci-lint (bundles staticcheck, errcheck, govet, gocyclo, misspell)
 	@echo "Running golangci-lint..."

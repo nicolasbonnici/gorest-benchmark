@@ -12,7 +12,6 @@ import (
 
 	vegeta "github.com/tsenart/vegeta/v12/lib"
 
-	"github.com/gofiber/fiber/v3"
 	"github.com/nicolasbonnici/gorest-codegen/codegen"
 	"github.com/nicolasbonnici/gorest/database"
 	"github.com/nicolasbonnici/gorest/plugin"
@@ -22,6 +21,14 @@ import (
 func init() {
 	pluginloader.RegisterPluginFactory("benchmark", NewPlugin)
 }
+
+const modulePath = "github.com/nicolasbonnici/gorest-benchmark"
+
+var (
+	_ plugin.Plugin           = (*BenchmarkPlugin)(nil)
+	_ plugin.CommandProvider  = (*BenchmarkPlugin)(nil)
+	_ plugin.ManifestProvider = (*BenchmarkPlugin)(nil)
+)
 
 // BenchmarkPlugin provides API performance benchmarking
 type BenchmarkPlugin struct {
@@ -36,18 +43,18 @@ func (p *BenchmarkPlugin) Name() string {
 	return "benchmark"
 }
 
-func (p *BenchmarkPlugin) Initialize(cfg map[string]interface{}) error {
-	if db, ok := cfg["database"].(database.Database); ok {
+func (p *BenchmarkPlugin) Manifest() plugin.Manifest {
+	return plugin.Manifest{
+		Version: plugin.ModuleVersion(modulePath),
+		GoREST:  ">=0.8.0 <0.9.0",
+	}
+}
+
+func (p *BenchmarkPlugin) Initialize(cfg map[string]any) error {
+	if db, ok := cfg[plugin.ConfigKeyDatabase].(database.Database); ok {
 		p.db = db
 	}
 	return nil
-}
-
-// Handler returns a no-op middleware since benchmark is a CLI tool
-func (p *BenchmarkPlugin) Handler() fiber.Handler {
-	return func(c fiber.Ctx) error {
-		return c.Next()
-	}
 }
 
 // Commands implements the CommandProvider interface

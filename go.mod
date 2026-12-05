@@ -6,7 +6,7 @@ toolchain go1.26.11
 
 require (
 	github.com/gofiber/fiber/v3 v3.7.0
-	github.com/nicolasbonnici/gorest v0.8.0-rc.1
+	github.com/nicolasbonnici/gorest v0.8.0
 	github.com/nicolasbonnici/gorest-codegen v0.7.5
 	github.com/nicolasbonnici/gorest-status v0.7.5
 	github.com/tsenart/vegeta/v12 v12.13.0

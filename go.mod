@@ -21,7 +21,7 @@ require (
 	github.com/go-playground/validator/v10 v10.30.6 // indirect
 	github.com/go-sql-driver/mysql v1.11.0 // indirect
 	github.com/gofiber/schema v1.11.3 // indirect
-	github.com/gofiber/utils/v2 v2.6.6 // indirect
+	github.com/gofiber/utils/v2 v2.6.7 // indirect
 	github.com/golang-jwt/jwt/v5 v5.4.0 // indirect
 	github.com/google/uuid v1.6.0 // indirect
 	github.com/influxdata/tdigest v0.0.1 // indirect
